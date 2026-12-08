@@ -49,7 +49,7 @@ const DataTableDesktop = <T extends Record<string, unknown>>({
         table.setEditingRow(table.getState().editingRow === row ? null : row);
 
         queueMicrotask(() => {
-          const field = table.refs.editInputRefs.current[column.id];
+          const field = table.refs.editInputRefs.current?.[column.id];
           field?.focus();
         });
       },

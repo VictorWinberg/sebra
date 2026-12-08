@@ -31,21 +31,21 @@ const BajajAreaChartCard = () => {
   return (
     <Card sx={{ bgcolor: 'primary.light' }}>
       <Grid container sx={{ p: 2, pb: 0, color: '#fff' }}>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Grid container alignItems="center" justifyContent="space-between">
-            <Grid item>
+            <Grid>
               <Typography variant="subtitle1" sx={{ color: 'primary.dark' }}>
                 Bajaj Finery
               </Typography>
             </Grid>
-            <Grid item>
+            <Grid>
               <Typography variant="h4" sx={{ color: 'grey.800' }}>
                 $1839.00
               </Typography>
             </Grid>
           </Grid>
         </Grid>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Typography variant="subtitle2" sx={{ color: 'grey.800' }}>
             10% Profit
           </Typography>

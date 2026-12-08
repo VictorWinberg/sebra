@@ -27,7 +27,7 @@ const NavMotion = ({ children }: NavMotionProps) => {
     type: 'tween',
     ease: 'anticipate',
     duration: 0.4
-  };
+  } as const;
 
   return (
     <motion.div initial="initial" animate="in" exit="out" variants={motionVariants} transition={motionTransition}>

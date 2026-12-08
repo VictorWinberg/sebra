@@ -34,7 +34,7 @@ const AssignmentForm = ({ formProps, ...props }: FormProps<Assignment>) => {
   return (
     <SebraForm {...props} handleSubmit={handleSubmit}>
       <Grid container spacing={2}>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <TextField
             fullWidth
             label="Uppdragsnamn"
@@ -44,7 +44,7 @@ const AssignmentForm = ({ formProps, ...props }: FormProps<Assignment>) => {
             error={!!errors.assignmentName}
           />
         </Grid>
-        <Grid item xs={12} sm={4}>
+        <Grid size={{ xs: 12, sm: 4 }}>
           <Controller
             name="status"
             control={control}
@@ -59,10 +59,10 @@ const AssignmentForm = ({ formProps, ...props }: FormProps<Assignment>) => {
             )}
           />
         </Grid>
-        <Grid item xs={12} sm={4}>
+        <Grid size={{ xs: 12, sm: 4 }}>
           <TextField fullWidth label="Typ" margin="none" type="text" {...register('type')} />
         </Grid>
-        <Grid item xs={12} sm={4}>
+        <Grid size={{ xs: 12, sm: 4 }}>
           <TextField
             fullWidth
             label="Arvode"
@@ -72,7 +72,7 @@ const AssignmentForm = ({ formProps, ...props }: FormProps<Assignment>) => {
             InputProps={{ endAdornment: 'SEK' }}
           />
         </Grid>
-        <Grid item xs={12} sm={4}>
+        <Grid size={{ xs: 12, sm: 4 }}>
           <Controller
             name="responsibleContacts"
             control={control}
@@ -106,7 +106,7 @@ const AssignmentForm = ({ formProps, ...props }: FormProps<Assignment>) => {
             )}
           />
         </Grid>
-        <Grid item xs={12} sm={4}>
+        <Grid size={{ xs: 12, sm: 4 }}>
           <Controller
             name="externalContact"
             control={control}
@@ -122,7 +122,7 @@ const AssignmentForm = ({ formProps, ...props }: FormProps<Assignment>) => {
             )}
           />
         </Grid>
-        <Grid item xs={12} sm={4}>
+        <Grid size={{ xs: 12, sm: 4 }}>
           <Controller
             name="company"
             control={control}

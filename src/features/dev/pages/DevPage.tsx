@@ -15,7 +15,7 @@ const HomePage = () => {
     <Box>
       <Grid container spacing={4}>
         {links.map((link) => (
-          <Grid item xs={12} sm={6} md={4} key={link.path}>
+          <Grid size={{ xs: 12, sm: 6, md: 4 }} key={link.path}>
             <Link to={`/${link.path}`} style={{ textDecoration: 'none', display: 'block' }}>
               <Card
                 sx={{

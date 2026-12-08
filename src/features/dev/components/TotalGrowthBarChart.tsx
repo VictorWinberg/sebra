@@ -102,19 +102,19 @@ const TotalGrowthBarChart = ({ isLoading }: TotalGrowthBarChartProps) => {
       ) : (
         <MainCard>
           <Grid container spacing={gridSpacing}>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Grid container alignItems="center" justifyContent="space-between">
-                <Grid item>
+                <Grid>
                   <Grid container direction="column" spacing={1}>
-                    <Grid item>
+                    <Grid>
                       <Typography variant="subtitle2">Total Growth</Typography>
                     </Grid>
-                    <Grid item>
+                    <Grid>
                       <Typography variant="h3">$2,324.00</Typography>
                     </Grid>
                   </Grid>
                 </Grid>
-                <Grid item>
+                <Grid>
                   <TextField
                     id="standard-select-currency"
                     select
@@ -131,8 +131,7 @@ const TotalGrowthBarChart = ({ isLoading }: TotalGrowthBarChartProps) => {
               </Grid>
             </Grid>
             <Grid
-              item
-              xs={12}
+              size={12}
               sx={{
                 '& .apexcharts-menu.apexcharts-menu-open': {
                   bgcolor: 'background.paper'

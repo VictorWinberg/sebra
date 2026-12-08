@@ -27,9 +27,9 @@ const InteractionForm = ({ formProps, ...props }: FormProps<Interaction>) => {
   return (
     <SebraForm {...props} handleSubmit={handleSubmit}>
       <Grid container spacing={2}>
-        <Grid item xs={12} sm={6}>
+        <Grid size={{ xs: 12, sm: 6 }}>
           <Grid container spacing={2}>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <TextField
                 fullWidth
                 label="Typ av interaktion"
@@ -39,7 +39,7 @@ const InteractionForm = ({ formProps, ...props }: FormProps<Interaction>) => {
                 error={!!errors.interactionType}
               />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <TextField
                 multiline
                 fullWidth
@@ -53,9 +53,9 @@ const InteractionForm = ({ formProps, ...props }: FormProps<Interaction>) => {
             </Grid>
           </Grid>
         </Grid>
-        <Grid item xs={12} sm={6}>
+        <Grid size={{ xs: 12, sm: 6 }}>
           <Grid container spacing={2}>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Controller
                 control={control}
                 name="interactionDate"
@@ -72,7 +72,7 @@ const InteractionForm = ({ formProps, ...props }: FormProps<Interaction>) => {
                 }}
               />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Controller
                 name="contacts"
                 control={control}

@@ -64,7 +64,7 @@ export default function HomePage() {
 
       <Grid container spacing={4}>
         {/* Stats */}
-        <Grid item xs={12} md={3}>
+        <Grid size={{ xs: 12, md: 3 }}>
           <StatsCard
             title="Aktiva Uppdrag"
             value={assignments.filter((assignment) => assignment.status !== 'Avslutat').length}
@@ -72,18 +72,18 @@ export default function HomePage() {
             isLoading={isLoadingAssignments}
           />
         </Grid>
-        <Grid item xs={12} md={3}>
+        <Grid size={{ xs: 12, md: 3 }}>
           <StatsCard title="Kontakter" value={contacts.length} icon={Person} isLoading={isLoadingContacts} />
         </Grid>
-        <Grid item xs={12} md={3}>
+        <Grid size={{ xs: 12, md: 3 }}>
           <StatsCard title="Aktiva Leads" value={leads.length} icon={Group} isLoading={isLoadingLeads} />
         </Grid>
-        <Grid item xs={12} md={3}>
+        <Grid size={{ xs: 12, md: 3 }}>
           <StatsCard title="Företag" value={companies.length} icon={Business} isLoading={isLoadingCompanies} />
         </Grid>
 
         {/* Charts */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Paper sx={{ p: 3 }}>
             <Typography variant="h6" gutterBottom>
               Uppdrag över tid
@@ -93,7 +93,10 @@ export default function HomePage() {
             ) : (
               <LineChart
                 height={350}
-                xAxis={[{ scaleType: 'point', data: cumulativeAssignments.map((d) => d.x), label: 'Månad' }]}
+                margin={{ right: 40 }}
+                xAxis={[
+                  { scaleType: 'point', data: cumulativeAssignments.map((d) => d.x), label: 'Månad', height: 60 }
+                ]}
                 yAxis={[{ min: 0 }]}
                 series={[
                   {
@@ -106,7 +109,7 @@ export default function HomePage() {
             )}
           </Paper>
         </Grid>
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Paper sx={{ p: 3 }}>
             <Typography variant="h6" gutterBottom>
               Leads per status
@@ -116,7 +119,7 @@ export default function HomePage() {
             ) : (
               <BarChart
                 height={350}
-                xAxis={[{ scaleType: 'band', data: leadsChartData.map((d) => d.x), label: 'Status' }]}
+                xAxis={[{ scaleType: 'band', data: leadsChartData.map((d) => d.x), label: 'Status', height: 60 }]}
                 series={[
                   {
                     data: leadsChartData.map((d) => d.y),

@@ -18,7 +18,7 @@ const Avatar = ({ color, outline, size, sx, ...others }: AvatarProps) => {
     border: '2px solid',
     borderColor: color ? `${color}.main` : `primary.main`
   };
-  let sizeSX = {};
+  let sizeSX: object;
   switch (size) {
     case 'badge':
       sizeSX = { width: 28, height: 28 };

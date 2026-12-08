@@ -1,4 +1,4 @@
-import { TypographyOptions, TypographyStyleOptions } from '@mui/material/styles/createTypography';
+import { TypographyStyle, TypographyVariantsOptions } from '@mui/material/styles';
 
 import { ThemeOptionProps } from '.';
 import { headerHeight } from '@/store/constant';
@@ -6,7 +6,7 @@ import { headerHeight } from '@/store/constant';
 /**
  * Typography used in theme
  */
-export default function themeTypography(theme: ThemeOptionProps): TypographyOptions {
+export default function themeTypography(theme: ThemeOptionProps): TypographyVariantsOptions {
   return {
     fontFamily: "'Poppins', sans-serif",
     h1: {
@@ -159,25 +159,25 @@ declare module '@mui/material' {
 
 declare module '@mui/material/styles' {
   interface TypographyVariants {
-    customInput: TypographyStyleOptions;
-    mainContent: TypographyStyleOptions;
-    menuCaption: TypographyStyleOptions;
-    subMenuCaption: TypographyStyleOptions;
-    commonAvatar: TypographyStyleOptions;
-    smallAvatar: TypographyStyleOptions;
-    mediumAvatar: TypographyStyleOptions;
-    largeAvatar: TypographyStyleOptions;
+    customInput: TypographyStyle;
+    mainContent: TypographyStyle;
+    menuCaption: TypographyStyle;
+    subMenuCaption: TypographyStyle;
+    commonAvatar: TypographyStyle;
+    smallAvatar: TypographyStyle;
+    mediumAvatar: TypographyStyle;
+    largeAvatar: TypographyStyle;
   }
 
   // allow configuration using `createTheme`
   interface TypographyVariantsOptions {
-    customInput?: TypographyStyleOptions;
-    mainContent?: TypographyStyleOptions;
-    menuCaption?: TypographyStyleOptions;
-    subMenuCaption?: TypographyStyleOptions;
-    commonAvatar?: TypographyStyleOptions;
-    smallAvatar?: TypographyStyleOptions;
-    mediumAvatar?: TypographyStyleOptions;
-    largeAvatar?: TypographyStyleOptions;
+    customInput?: TypographyStyle;
+    mainContent?: TypographyStyle;
+    menuCaption?: TypographyStyle;
+    subMenuCaption?: TypographyStyle;
+    commonAvatar?: TypographyStyle;
+    smallAvatar?: TypographyStyle;
+    mediumAvatar?: TypographyStyle;
+    largeAvatar?: TypographyStyle;
   }
 }

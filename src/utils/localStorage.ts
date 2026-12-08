@@ -13,7 +13,7 @@ export function localStorageGet<T extends StorageValue>(name: string, defaultVal
       return jsonParsed; // We successfully parse JS value from the store
     }
   } catch (error) {
-    throw new Error(`Failed to parse value from localStorage: ${error}`);
+    throw new Error(`Failed to parse value from localStorage: ${error}`, { cause: error });
   }
 }
 

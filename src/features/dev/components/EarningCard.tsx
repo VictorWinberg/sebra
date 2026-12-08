@@ -79,9 +79,9 @@ const EarningCard = ({ isLoading }: EarningCardProps) => {
         >
           <Box sx={{ p: 2.25 }}>
             <Grid container direction="column">
-              <Grid item>
+              <Grid>
                 <Grid container justifyContent="space-between">
-                  <Grid item>
+                  <Grid>
                     <Avatar
                       variant="rounded"
                       sx={{
@@ -94,7 +94,7 @@ const EarningCard = ({ isLoading }: EarningCardProps) => {
                       <img src={EarningIcon} alt="Notification" />
                     </Avatar>
                   </Grid>
-                  <Grid item>
+                  <Grid>
                     <Avatar
                       variant="rounded"
                       sx={{
@@ -142,14 +142,14 @@ const EarningCard = ({ isLoading }: EarningCardProps) => {
                   </Grid>
                 </Grid>
               </Grid>
-              <Grid item>
+              <Grid>
                 <Grid container alignItems="center">
-                  <Grid item>
+                  <Grid>
                     <Typography sx={{ fontSize: '2.125rem', fontWeight: 500, mr: 1, mt: 1.75, mb: 0.75 }}>
                       $500.00
                     </Typography>
                   </Grid>
-                  <Grid item>
+                  <Grid>
                     <Avatar
                       sx={{
                         cursor: 'pointer',
@@ -163,7 +163,7 @@ const EarningCard = ({ isLoading }: EarningCardProps) => {
                   </Grid>
                 </Grid>
               </Grid>
-              <Grid item sx={{ mb: 1.25 }}>
+              <Grid sx={{ mb: 1.25 }}>
                 <Typography
                   sx={{
                     fontSize: '1rem',

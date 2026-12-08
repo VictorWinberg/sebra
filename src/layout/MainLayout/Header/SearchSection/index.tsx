@@ -129,7 +129,7 @@ const SearchSection = () => {
                     <Transitions type="zoom" {...TransitionProps}>
                       <Card sx={{ bgcolor: 'background.default', border: 0, boxShadow: 'none', px: 1 }}>
                         <Grid container alignItems="center" justifyContent="space-between">
-                          <Grid item xs>
+                          <Grid size="grow">
                             <MobileSearch value={value} setValue={setValue} popupState={popupState} />
                           </Grid>
                         </Grid>

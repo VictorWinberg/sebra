@@ -20,7 +20,7 @@ const CompanyForm = ({ formProps, ...props }: FormProps<Company>) => {
   return (
     <SebraForm {...props} handleSubmit={handleSubmit}>
       <Grid container spacing={2}>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <TextField
             fullWidth
             label="Bolagsnamn"
@@ -30,22 +30,22 @@ const CompanyForm = ({ formProps, ...props }: FormProps<Company>) => {
             error={!!errors.companyName}
           />
         </Grid>
-        <Grid item xs={12} sm={4}>
+        <Grid size={{ xs: 12, sm: 4 }}>
           <TextField fullWidth label="Address" type="text" margin="none" {...register('address')} />
         </Grid>
-        <Grid item xs={12} sm={4}>
+        <Grid size={{ xs: 12, sm: 4 }}>
           <TextField fullWidth label="Industri" type="text" margin="none" {...register('industry')} />
         </Grid>
-        <Grid item xs={12} sm={4}>
+        <Grid size={{ xs: 12, sm: 4 }}>
           <TextField fullWidth label="Website" type="text" margin="none" {...register('website')} />
         </Grid>
-        <Grid item xs={12} sm={4}>
+        <Grid size={{ xs: 12, sm: 4 }}>
           <TextField fullWidth label="Telefon" type="text" margin="none" {...register('phone')} />
         </Grid>
-        <Grid item xs={12} sm={4}>
+        <Grid size={{ xs: 12, sm: 4 }}>
           <TextField fullWidth label="Email" type="text" margin="none" {...register('email')} />
         </Grid>
-        <Grid item xs={12} sm={4}>
+        <Grid size={{ xs: 12, sm: 4 }}>
           <TextField fullWidth label="Org.nr" type="text" margin="none" {...register('organizationNumber')} />
         </Grid>
       </Grid>
