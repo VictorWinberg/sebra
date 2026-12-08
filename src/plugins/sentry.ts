@@ -4,7 +4,10 @@ const PUBLIC_KEY = 'ac06989c31d83191eae663ad3ca7f416';
 const domain = 'o1006021.ingest.us.sentry.io';
 const projectId = '4507923834535936';
 
-if (process.env.NODE_ENV === 'production') {
+// Only report from the deployed site. Any `vite build` is NODE_ENV=production, even when served from localhost.
+const isDeployed = window.location.hostname === 'victorwinberg.github.io';
+
+if (process.env.NODE_ENV === 'production' && isDeployed) {
   Sentry.init({
     dsn: `https://${PUBLIC_KEY}@${domain}/${projectId}`,
     integrations: [Sentry.browserTracingIntegration(), Sentry.replayIntegration()],
