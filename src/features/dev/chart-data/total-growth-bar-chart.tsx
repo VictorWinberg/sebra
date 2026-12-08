@@ -47,9 +47,7 @@ const chartData: ChartProps = {
         useSeriesColors: false
       },
       markers: {
-        width: 16,
-        height: 16,
-        radius: 5
+        size: 8
       },
       itemMargin: {
         horizontal: 15,

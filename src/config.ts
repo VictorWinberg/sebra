@@ -4,7 +4,8 @@ export const IS_DEBUG = import.meta.env.VITE_DEBUG === 'true'; // Enables loggin
 
 export const IS_PRODUCTION = getCurrentEnvironment() === 'production'; // Enables analytics, etc.
 
-export const BASE_URL = envRequired(import.meta.env.VITE_BASE_URL);
+// Set by Vite from the `base` option: '/' locally, '/sebra/' on GitHub Pages. Always has a trailing slash.
+export const BASE_URL = import.meta.env.BASE_URL;
 
 // Frontend-only mode uses sql.js in the browser. Set VITE_API_URL to enable the Payload backend.
 export const LOCAL_MODE = import.meta.env.VITE_LOCAL_MODE !== 'false' && !import.meta.env.VITE_API_URL;

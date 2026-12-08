@@ -22,7 +22,7 @@ export interface FormProps<T extends Record<string, unknown>> extends Omit<BoxPr
 }
 
 interface SebraFormProps<T extends Record<string, unknown>> extends Omit<FormProps<T>, 'formProps'> {
-  handleSubmit: UseFormHandleSubmit<T, undefined>;
+  handleSubmit: UseFormHandleSubmit<T, T>;
 }
 
 const SebraForm = <T extends Record<string, unknown>>({

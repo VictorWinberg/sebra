@@ -32,7 +32,11 @@ export const getDocumentReferencesLocal = async (
 ): Promise<GetDocumentReferencesQuery> => {
   const refs = await selectAllQuery<FlatDocumentReference>('document_references', convertToSQLWhereClause(where));
   const { allMedia } = await getAllFilesFromIndexedDB({ id: { in: refs.map((doc) => doc.document) } });
-  const docs = refs.map((ref) => ({ ...ref, document: allMedia!.docs!.find((doc) => doc!.id === ref.document)! }));
+  const media = allMedia?.docs ?? [];
+  const docs = refs.flatMap((ref) => {
+    const document = media.find((doc) => doc?.id === ref.document);
+    return document ? [{ ...ref, document }] : []; // Skip references to deleted files
+  });
   return { DocumentReferences: { docs } };
 };
 

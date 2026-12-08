@@ -1,6 +1,8 @@
 import { lazy } from 'react';
+import { Navigate } from 'react-router-dom';
 
 // project imports
+import { LOCAL_MODE } from '@/config';
 import Loadable from '@/ui-component/Loadable';
 import MinimalLayout from '@/layout/MinimalLayout';
 
@@ -17,11 +19,12 @@ const AuthenticationRoutes = {
   children: [
     {
       path: '/login',
-      element: <AuthLogin />
+      // There is nothing to log in to without a backend
+      element: LOCAL_MODE ? <Navigate to="/" replace /> : <AuthLogin />
     },
     {
       path: '/register',
-      element: <AuthRegister />
+      element: LOCAL_MODE ? <Navigate to="/" replace /> : <AuthRegister />
     },
     {
       path: '/module',

@@ -85,7 +85,6 @@ const AuthLogin = () => {
               <Button
                 disableElevation
                 fullWidth
-                onClick={console.log}
                 size="large"
                 variant="outlined"
                 sx={{

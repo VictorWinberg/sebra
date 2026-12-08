@@ -29,6 +29,10 @@
       if (window.location.pathname.includes('/preview/')) pathSegmentsToKeep = 3;
 
       var l = window.location;
+      // Already redirected once: the target folder does not exist (e.g. a removed preview), so go to the main site
+      if (l.search.slice(0, 2) === '?/') {
+        l.replace(l.protocol + '//' + l.host + '/' + l.pathname.split('/')[1] + '/');
+      } else
       l.replace(
         l.protocol +
           '//' +
