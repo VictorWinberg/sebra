@@ -24,12 +24,12 @@ export const LEAD_STAGES = ['Intresse', 'Pitch', 'Affär', 'Uppföljning'];
 type LocalLead = {
   id: string;
   leadTitle: string;
-  description: string;
-  stage: string;
-  rank: number;
-  contact: string;
-  company: string;
-  assignment: string;
+  description?: string;
+  stage?: string;
+  rank?: number;
+  contact?: string;
+  company?: string;
+  assignment?: string;
   workspace?: Workspace;
   createdAt: string;
   updatedAt: string;

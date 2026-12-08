@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import { useAppPath } from '@/hooks/useAppPath';
@@ -33,21 +32,10 @@ const ContactEdit = () => {
   const { mutate: updateContact } = useUpdateContact();
   const { mutate: deleteContact } = useDeleteContact();
 
-  const { data: allAssignments = [], isLoading: assignmentsIsLoading } = useAssignments();
-  const assignments = useMemo(
-    () =>
-      allAssignments.filter(
-        (assignment) =>
-          assignment.responsibleContacts?.some((c) => c.id === contact?.id) ||
-          assignment.externalContact?.id === contact?.id
-      ),
-    [allAssignments, contact]
-  );
-  const { data: allInteractions = [], isLoading: interactionsIsLoading } = useInteractions();
-  const interactions = useMemo(
-    () => allInteractions.filter((interaction) => interaction.contacts?.some((c) => c.id === contact?.id)),
-    [allInteractions, contact]
-  );
+  const { data: assignments = [], isLoading: assignmentsIsLoading } = useAssignments({ contactId: contact?.id });
+  const { data: interactions = [], isLoading: interactionsIsLoading } = useInteractions({
+    contactIds: [contact?.id]
+  });
 
   const handleSubmit = (data: Contact) => {
     if (contact) {

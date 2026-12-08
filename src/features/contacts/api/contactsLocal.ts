@@ -19,11 +19,11 @@ type LocalContact = {
   id: string;
   contactName: string;
   email: string;
-  phone: string;
-  jobTitle: string;
+  phone?: string;
+  jobTitle?: string;
   company?: Company;
-  address: string;
-  notes: string;
+  address?: string;
+  notes?: string;
   workspace?: Workspace;
   createdAt: string;
   updatedAt: string;

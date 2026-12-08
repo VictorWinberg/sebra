@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import { useAppPath } from '@/hooks/useAppPath';
@@ -15,7 +14,7 @@ import { headerHeight } from '@/store/constant';
 import ContentTabs from '@/ui-component/ContentTabs';
 import FlexGrow from '@/ui-component/extended/FlexGrow';
 import { FormActionButtons } from '@/ui-component/SebraForm';
-import { formatDate, intersection, uniqueBy } from '@/utils';
+import { formatDate, uniqueBy } from '@/utils';
 import { useCreateAssignment, useDeleteAssignment, useUpdateAssignment } from '../hooks/useAssignmentsMutations';
 import { useAssignment } from '../hooks/useAssignmentsQueries';
 import AssignmentForm from './AssignmentForm';
@@ -32,15 +31,9 @@ const AssignmentEdit = () => {
   const { mutate: updateAssignment } = useUpdateAssignment();
   const { mutate: deleteAssignment } = useDeleteAssignment();
 
-  const { data: allInteractions = [], isLoading: interactionsIsLoading } = useInteractions();
-  const interactions = useMemo(
-    () =>
-      allInteractions.filter(
-        (interaction) =>
-          intersection(interaction.contacts || [], assignment?.responsibleContacts || [], 'id').length > 0
-      ),
-    [allInteractions, assignment]
-  );
+  const { data: interactions = [], isLoading: interactionsIsLoading } = useInteractions({
+    contactIds: (assignment?.responsibleContacts || []).map((c) => c.id)
+  });
 
   const handleSubmit = (data: Assignment) => {
     if (assignment) {

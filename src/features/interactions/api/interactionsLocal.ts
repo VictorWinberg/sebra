@@ -18,8 +18,8 @@ type LocalInteraction = {
   id: string;
   interactionDate: string;
   interactionType: string;
-  notes: string;
-  contacts: Contact[];
+  notes?: string;
+  contacts?: Contact[];
   workspace?: Workspace;
   createdAt: string;
   updatedAt: string;
