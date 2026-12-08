@@ -1,2 +1,0 @@
-import{a as e}from"./rolldown-runtime-Dd404Og2.js";import{$n as t,Yn as n,z as r}from"./index-DwmlFbcD.js";var i=e(t()),a=()=>{let{data:e,isLoading:t}=r(),a=n();return(0,i.useEffect)(()=>{a(`/home`,{replace:!0})},[e,t]),null};export{a as default};
-//# sourceMappingURL=HomeRedirect-DVGKgVzY.js.map
