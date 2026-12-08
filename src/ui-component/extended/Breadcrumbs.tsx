@@ -133,7 +133,7 @@ const Breadcrumbs = ({
   let mainContent;
   let itemContent;
   let breadcrumbContent = <Typography />;
-  let itemTitle = '';
+  let itemTitle: string;
   let CollapseIcon;
   let ItemIcon;
 

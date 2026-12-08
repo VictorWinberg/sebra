@@ -19,10 +19,11 @@ interface TransitionsProps extends TransitionProps {
 }
 
 const Transitions = React.forwardRef(
-  ({ children, position = 'top-left', type = 'grow', direction = 'up', ...others }: TransitionsProps, ref: React.Ref<unknown>) => {
-    let positionSX = {
-      transformOrigin: '0 0 0'
-    };
+  (
+    { children, position = 'top-left', type = 'grow', direction = 'up', ...others }: TransitionsProps,
+    ref: React.Ref<unknown>
+  ) => {
+    let positionSX: { transformOrigin: string };
 
     switch (position) {
       case 'top-right':
