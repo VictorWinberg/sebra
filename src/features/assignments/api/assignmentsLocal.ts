@@ -28,12 +28,12 @@ import { AssertKeys, groupBy, pick, toMap } from '@/utils';
 type LocalAssignment = {
   id: string;
   assignmentName: string;
-  externalContact: Contact;
+  externalContact?: Contact;
   responsibleContacts?: Contact[];
   company?: Company;
-  fee: number;
-  type: string;
-  status: string;
+  fee?: number;
+  type?: string;
+  status?: string;
   workspace?: Workspace;
   createdAt: string;
   updatedAt: string;

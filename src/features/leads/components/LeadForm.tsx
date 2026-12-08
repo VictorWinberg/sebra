@@ -59,15 +59,7 @@ const LeadForm = ({ formProps, ...props }: FormProps<Lead>) => {
           />
         </Grid>
         <Grid item xs={12}>
-          <TextField
-            fullWidth
-            label="Beskrivning"
-            type="text"
-            multiline
-            rows={4}
-            {...register('description', { required: true })}
-            error={!!errors.description}
-          />
+          <TextField fullWidth label="Beskrivning" type="text" multiline rows={4} {...register('description')} />
         </Grid>
         <Grid item xs={12} sm={4}>
           <Controller

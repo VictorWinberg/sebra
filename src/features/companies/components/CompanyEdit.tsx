@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import { useAppPath } from '@/hooks/useAppPath';
@@ -33,11 +32,7 @@ const CompanyEdit = () => {
   const { mutate: deleteCompany } = useDeleteCompany();
 
   const { data: contacts = [], isLoading: contactsIsLoading } = useContacts();
-  const { data: allAssignments = [], isLoading: assignmentsIsLoading } = useAssignments();
-  const assignments = useMemo(
-    () => allAssignments.filter((assignment) => assignment.company?.id === company?.id),
-    [allAssignments, company]
-  );
+  const { data: assignments = [], isLoading: assignmentsIsLoading } = useAssignments({ companyId: company?.id });
 
   const handleSubmit = (data: Company) => {
     if (company) {
