@@ -23,7 +23,7 @@ const ContactForm = ({ formProps, ...props }: FormProps<Contact>) => {
   return (
     <SebraForm {...props} handleSubmit={handleSubmit}>
       <Grid container spacing={2}>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <TextField
             fullWidth
             label="Namn"
@@ -33,7 +33,7 @@ const ContactForm = ({ formProps, ...props }: FormProps<Contact>) => {
             error={!!errors.contactName}
           />
         </Grid>
-        <Grid item xs={12} sm={6}>
+        <Grid size={{ xs: 12, sm: 6 }}>
           <TextField
             fullWidth
             label="Email"
@@ -43,10 +43,10 @@ const ContactForm = ({ formProps, ...props }: FormProps<Contact>) => {
             error={!!errors.email}
           />
         </Grid>
-        <Grid item xs={12} sm={6}>
+        <Grid size={{ xs: 12, sm: 6 }}>
           <TextField fullWidth label="Telefonnummer" type="text" margin="none" {...register('phone')} />
         </Grid>
-        <Grid item xs={12} sm={6}>
+        <Grid size={{ xs: 12, sm: 6 }}>
           <Controller
             name="company"
             control={control}
@@ -62,7 +62,7 @@ const ContactForm = ({ formProps, ...props }: FormProps<Contact>) => {
             )}
           />
         </Grid>
-        <Grid item xs={12} sm={6}>
+        <Grid size={{ xs: 12, sm: 6 }}>
           <TextField fullWidth label="Befattning" type="text" margin="none" {...register('jobTitle')} />
         </Grid>
       </Grid>

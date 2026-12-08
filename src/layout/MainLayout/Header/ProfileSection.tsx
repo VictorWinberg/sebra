@@ -172,7 +172,7 @@ const ProfileSection = () => {
                         <ListItemText
                           primary={
                             <Grid container spacing={1} justifyContent="space-between">
-                              <Grid item>
+                              <Grid>
                                 <Typography variant="body2">Social Profile</Typography>
                               </Grid>
                             </Grid>

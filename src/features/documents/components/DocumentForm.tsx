@@ -51,9 +51,9 @@ const DocumentForm = ({ formProps, ...rest }: FormProps<Media & { upload?: File 
   return (
     <SebraForm {...rest} handleSubmit={handleSubmit}>
       <Grid container spacing={2}>
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Grid container spacing={2}>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Controller
                 control={control}
                 name="alt"
@@ -71,7 +71,7 @@ const DocumentForm = ({ formProps, ...rest }: FormProps<Media & { upload?: File 
                 )}
               />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Stack spacing={2} direction="row">
                 {!fields.createdAt && (
                   <FileSelector onChange={handleFileChange} disabled={!!fields.id}>
@@ -89,7 +89,7 @@ const DocumentForm = ({ formProps, ...rest }: FormProps<Media & { upload?: File 
                 </Button>
               </Stack>
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               {!fields.url && enableExistingDocuments && (
                 <Controller
                   name="id"
@@ -111,7 +111,7 @@ const DocumentForm = ({ formProps, ...rest }: FormProps<Media & { upload?: File 
             </Grid>
           </Grid>
         </Grid>
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Preview url={fields.url} mimeType={fields.mimeType} />
         </Grid>
       </Grid>

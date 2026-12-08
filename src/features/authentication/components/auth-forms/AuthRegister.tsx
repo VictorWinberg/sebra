@@ -78,7 +78,7 @@ const AuthRegister = () => {
     <>
       {false && (
         <Grid container direction="column" justifyContent="center" spacing={2}>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <AnimateButton>
               <Button
                 variant="outlined"
@@ -98,7 +98,7 @@ const AuthRegister = () => {
               </Button>
             </AnimateButton>
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <Box sx={{ alignItems: 'center', display: 'flex' }}>
               <Divider sx={{ flexGrow: 1 }} orientation="horizontal" />
               <Button
@@ -121,7 +121,7 @@ const AuthRegister = () => {
               <Divider sx={{ flexGrow: 1 }} orientation="horizontal" />
             </Box>
           </Grid>
-          <Grid item xs={12} container alignItems="center" justifyContent="center">
+          <Grid size={12} container alignItems="center" justifyContent="center">
             <Box sx={{ mb: 2 }}>
               <Typography variant="subtitle1">Sign up with Email address</Typography>
             </Box>
@@ -131,7 +131,7 @@ const AuthRegister = () => {
 
       <form noValidate onSubmit={handleSubmit(() => {})}>
         <Grid container spacing={matchDownSM ? 0 : 2}>
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             <TextField
               fullWidth
               label="First Name"
@@ -143,7 +143,7 @@ const AuthRegister = () => {
               })}
             />
           </Grid>
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             <TextField
               fullWidth
               label="Last Name"
@@ -208,10 +208,10 @@ const AuthRegister = () => {
           <FormControl fullWidth>
             <Box sx={{ mb: 2 }}>
               <Grid container spacing={2} alignItems="center">
-                <Grid item>
+                <Grid>
                   <Box style={{ backgroundColor: level?.color }} sx={{ width: 85, height: 8, borderRadius: '7px' }} />
                 </Grid>
-                <Grid item>
+                <Grid>
                   <Typography variant="subtitle1" fontSize="0.75rem">
                     {level?.label}
                   </Typography>
@@ -222,7 +222,7 @@ const AuthRegister = () => {
         )}
 
         <Grid container alignItems="center" justifyContent="space-between">
-          <Grid item>
+          <Grid>
             <FormControlLabel
               control={
                 <Checkbox

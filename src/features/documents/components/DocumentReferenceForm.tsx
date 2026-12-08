@@ -54,7 +54,7 @@ const DocumentReferenceForm = ({ formProps, ...props }: FormProps<DocumentRefere
   return (
     <SebraForm {...props} handleSubmit={handleSubmit}>
       <Grid container spacing={2}>
-        <Grid item xs={12} sm={6}>
+        <Grid size={{ xs: 12, sm: 6 }}>
           <FormControl fullWidth variant="outlined" error={!!errors.entityType}>
             <InputLabel>Typ</InputLabel>
             <Controller
@@ -77,7 +77,7 @@ const DocumentReferenceForm = ({ formProps, ...props }: FormProps<DocumentRefere
             />
           </FormControl>
         </Grid>
-        <Grid item xs={12} sm={6}>
+        <Grid size={{ xs: 12, sm: 6 }}>
           <Controller
             name="entityId"
             control={control}

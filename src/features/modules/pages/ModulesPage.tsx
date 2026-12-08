@@ -10,10 +10,10 @@ import {
   InputLabel,
   MenuItem,
   Select,
+  SelectChangeEvent,
   TextField,
   Tooltip
 } from '@mui/material';
-import { SelectChangeEvent } from '@mui/material/Select/SelectInput';
 
 // project imports
 import Module from '../components/Module';
@@ -41,7 +41,7 @@ const ModulesPage = () => {
   return (
     <Box>
       <Grid container spacing={2}>
-        <Grid item xs>
+        <Grid size="grow">
           <FormControl variant="outlined" fullWidth sx={{ my: 2 }}>
             <InputLabel>Välj modul</InputLabel>
             <Select value={selectedModule?.key ?? ''} onChange={handleModuleChange} label="Välj modul">
@@ -56,7 +56,7 @@ const ModulesPage = () => {
             </Select>
           </FormControl>
         </Grid>
-        <Grid item sx={{ alignContent: 'center', textAlign: 'center' }}>
+        <Grid sx={{ alignContent: 'center', textAlign: 'center' }}>
           <Tooltip title="Dra bokmärket till bokmärkesfältet" arrow>
             <Box sx={{ width: 24, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
               <Bookmark label={selectedModule?.title ?? ''} height={height} disabled={!selectedModule} />
@@ -66,7 +66,7 @@ const ModulesPage = () => {
       </Grid>
 
       <Grid container spacing={2}>
-        <Grid item xs={8}>
+        <Grid size={8}>
           <TextField
             fullWidth
             label="Titel"
@@ -75,7 +75,7 @@ const ModulesPage = () => {
             variant="outlined"
           />
         </Grid>
-        <Grid item xs={4}>
+        <Grid size={4}>
           <TextField
             fullWidth
             label="Höjd"

@@ -26,7 +26,7 @@ interface BTitleProps {
 
 const BTitle = ({ title }: BTitleProps) => {
   return (
-    <Grid item>
+    <Grid>
       <Typography variant="h3" sx={{ fontWeight: 500 }}>
         {title}
       </Typography>
@@ -167,7 +167,7 @@ const Breadcrumbs = ({
           spacing={1}
         >
           {title && !titleBottom && <BTitle title={main.title} />}
-          <Grid item>
+          <Grid>
             <MuiBreadcrumbs
               aria-label="breadcrumb"
               maxItems={maxItems || 8}
@@ -263,7 +263,7 @@ const Breadcrumbs = ({
             spacing={1}
           >
             {title && !titleBottom && <BTitle title={custom ? heading : item?.title} />}
-            <Grid item>{tempContent}</Grid>
+            <Grid>{tempContent}</Grid>
             {title && titleBottom && <BTitle title={custom ? heading : item?.title} />}
           </Grid>
           {card === false && divider !== false && <Divider sx={{ mt: 2 }} />}

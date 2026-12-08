@@ -64,7 +64,7 @@ const MainLayout = () => {
       <Sidebar />
 
       {/* main content */}
-      <Main theme={theme} open={state.opened}>
+      <Main open={state.opened}>
         {/* breadcrumb */}
         <Breadcrumbs separator={IconChevronRight} icon title rightAlign />
         <Outlet />

@@ -45,7 +45,7 @@ export function BoardColumn({ column, tasks }: BoardColumnProps) {
   };
 
   return (
-    <Grid item xs={12} sm={6} md={4} lg={3} height="100%">
+    <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} height="100%">
       <Card ref={setNodeRef} sx={sx}>
         <CardHeader sx={{ pb: 0, ml: 1 }} title={<Typography variant="h5">{column}</Typography>} />
         <ScrollArea style={{ ...sxFlex }}>

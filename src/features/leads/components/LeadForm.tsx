@@ -29,7 +29,7 @@ const LeadForm = ({ formProps, ...props }: FormProps<Lead>) => {
   return (
     <SebraForm {...props} handleSubmit={handleSubmit}>
       <Grid container spacing={2}>
-        <Grid item xs={12} sm={6}>
+        <Grid size={{ xs: 12, sm: 6 }}>
           <TextField
             fullWidth
             label="Titel"
@@ -39,7 +39,7 @@ const LeadForm = ({ formProps, ...props }: FormProps<Lead>) => {
             error={!!errors.leadTitle}
           />
         </Grid>
-        <Grid item xs={12} sm={6}>
+        <Grid size={{ xs: 12, sm: 6 }}>
           <Controller
             name="stage"
             control={control}
@@ -58,10 +58,10 @@ const LeadForm = ({ formProps, ...props }: FormProps<Lead>) => {
             rules={{ required: true }}
           />
         </Grid>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <TextField fullWidth label="Beskrivning" type="text" multiline rows={4} {...register('description')} />
         </Grid>
-        <Grid item xs={12} sm={4}>
+        <Grid size={{ xs: 12, sm: 4 }}>
           <Controller
             name="contact"
             control={control}
@@ -77,7 +77,7 @@ const LeadForm = ({ formProps, ...props }: FormProps<Lead>) => {
             )}
           />
         </Grid>
-        <Grid item xs={12} sm={4}>
+        <Grid size={{ xs: 12, sm: 4 }}>
           <Controller
             name="company"
             control={control}
@@ -93,7 +93,7 @@ const LeadForm = ({ formProps, ...props }: FormProps<Lead>) => {
             )}
           />
         </Grid>
-        <Grid item xs={12} sm={4}>
+        <Grid size={{ xs: 12, sm: 4 }}>
           <Controller
             name="assignment"
             control={control}
