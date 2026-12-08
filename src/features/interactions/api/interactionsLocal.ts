@@ -65,7 +65,7 @@ export const getInteractionsLocal = async (): Promise<GetInteractionsQuery> => {
 export const createInteractionLocal = async (data: Interaction): Promise<CreateInteractionMutation> => {
   const interaction = await insertQuery<FlatInteraction>(
     'interactions',
-    pick({ ...data, interactionId: uuidv4() }, ['id', 'interactionType', 'interactionDate', 'notes'])
+    pick({ ...data, id: uuidv4() }, ['id', 'interactionType', 'interactionDate', 'notes'])
   );
   await createInteractionContacts({ id: interaction.id, contacts: data.contacts });
 

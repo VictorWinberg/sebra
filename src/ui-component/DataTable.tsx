@@ -37,7 +37,7 @@ export interface CustomProps<T extends Record<string, unknown>> {
 export const RowActions = <T extends MRT_RowData>(props: DataTableProps<T>, custom: CustomProps<T>) => {
   return ({ row, table }: { row: MRT_Row<T>; table: MRT_TableInstance<T> }) => (
     <Box sx={{ display: 'flex', gap: '1rem' }}>
-      <Tooltip title="Edit">
+      <Tooltip title="Redigera">
         <IconButton onClick={() => [table.setEditingRow(row), custom.setEditDisplayMode('modal')]}>
           <EditIcon />
         </IconButton>
@@ -50,7 +50,7 @@ export const RowActions = <T extends MRT_RowData>(props: DataTableProps<T>, cust
         }}
       >
         {(popupState) => (
-          <Tooltip title="Delete">
+          <Tooltip title="Ta bort">
             <IconButton color="error" {...bindTrigger(popupState)}>
               <DeleteIcon />
             </IconButton>

@@ -5,7 +5,7 @@ import { defineConfig } from 'vite';
 import codegen from 'vite-plugin-graphql-codegen';
 import tsConfigPaths from 'vite-tsconfig-paths';
 
-const commitHash = child.execSync('git rev-parse --short HEAD').toString();
+const commitHash = child.execSync('git rev-parse --short HEAD').toString().trim();
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -18,10 +18,8 @@ export default defineConfig({
     react(),
     codegen(),
     tsConfigPaths(),
-    sentryVitePlugin({
-      org: 'vicnie-ab',
-      project: 'sebra'
-    })
+    // Uploads source maps to Sentry, only when a token is available
+    ...(process.env.SENTRY_AUTH_TOKEN ? [sentryVitePlugin({ org: 'vicnie-ab', project: 'sebra' })] : [])
   ],
   optimizeDeps: {
     include: ['@emotion/react', '@emotion/styled', '@mui/material/Tooltip']

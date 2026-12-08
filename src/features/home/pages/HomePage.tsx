@@ -59,7 +59,7 @@ export default function HomePage() {
   return (
     <Box sx={{ py: 1 }}>
       <Typography variant="h4" color="primary" gutterBottom>
-        Dashboard
+        Översikt
       </Typography>
 
       <Grid container spacing={4}>
@@ -67,7 +67,7 @@ export default function HomePage() {
         <Grid item xs={12} md={3}>
           <StatsCard
             title="Aktiva Uppdrag"
-            value={assignments.length}
+            value={assignments.filter((assignment) => assignment.status !== 'Avslutat').length}
             icon={Assignment}
             isLoading={isLoadingAssignments}
           />
@@ -92,7 +92,6 @@ export default function HomePage() {
               <CircularProgress />
             ) : (
               <LineChart
-                width={500}
                 height={350}
                 xAxis={[{ scaleType: 'point', data: cumulativeAssignments.map((d) => d.x), label: 'Månad' }]}
                 yAxis={[{ min: 0 }]}
@@ -117,7 +116,7 @@ export default function HomePage() {
             ) : (
               <BarChart
                 height={350}
-                xAxis={[{ scaleType: 'band', data: leadsChartData.map((d) => d.x), label: 'Stage' }]}
+                xAxis={[{ scaleType: 'band', data: leadsChartData.map((d) => d.x), label: 'Status' }]}
                 series={[
                   {
                     data: leadsChartData.map((d) => d.y),

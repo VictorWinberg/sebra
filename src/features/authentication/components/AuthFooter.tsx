@@ -1,16 +1,17 @@
 // material-ui
-import { Link, Stack, Typography } from '@mui/material';
+import { Link, Stack } from '@mui/material';
+import { Link as RouterLink } from 'react-router-dom';
 
 // ==============================|| FOOTER - AUTHENTICATION 2 & 3 ||============================== //
 
 const AuthFooter = () => (
   <Stack direction="row" justifyContent="space-between">
-    <Typography variant="subtitle2" component={Link} href="/" underline="hover">
+    <Link variant="subtitle2" component={RouterLink} to="/" underline="hover">
       Hem
-    </Typography>
-    <Typography variant="subtitle2" component={Link} href="/" underline="hover">
+    </Link>
+    <Link variant="subtitle2" component={RouterLink} to="/" underline="hover">
       &copy; sebra CRM
-    </Typography>
+    </Link>
   </Stack>
 );
 

@@ -7,6 +7,7 @@ export interface SnackbarContextType {
   showSnackbar: (message: string, severity?: AlertColor) => void;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const SnackbarContext = createContext<SnackbarContextType | undefined>(undefined);
 
 type Snackbar = { message: string; severity: AlertColor };

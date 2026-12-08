@@ -81,4 +81,4 @@ export const modules: ModuleConfigItem<AnyData>[] = [
     props: { columns: contactColumns },
     configProps: { enableTopToolbar: true, enableColumnFilters: true }
   } satisfies ModuleTableConfigItem<Contact>
-] as ModuleConfigItem<AnyData>[];
+] as unknown as ModuleConfigItem<AnyData>[];

@@ -13,6 +13,7 @@ import SearchSection from './SearchSection';
 import { IconLayoutSidebarLeftCollapse, IconLayoutSidebarLeftExpand, IconMenu2 } from '@tabler/icons-react';
 import { LOCAL_MODE } from '@/config';
 import DemoSection from './DemoSection';
+import ResetDemoSection from './ResetDemoSection';
 import { WorkspaceSelector } from '@/features/workspaces/components/WorkspaceSelect';
 
 // ==============================|| MAIN NAVBAR / HEADER ||============================== //
@@ -66,14 +67,16 @@ const Header = () => {
       </Box>
 
       {/* header search */}
-      <SearchSection />
+      {/* search and notifications are placeholders without a backend, so local mode hides them */}
+      {!LOCAL_MODE && <SearchSection />}
       <Box sx={{ flexGrow: 1 }} />
       {!LOCAL_MODE && <WorkspaceSelector />}
 
       {/* notification & profile */}
       {!LOCAL_MODE && <DemoSection />}
+      {LOCAL_MODE && <ResetDemoSection />}
       <ProfileSection />
-      <NotificationSection />
+      {!LOCAL_MODE && <NotificationSection />}
     </>
   );
 };

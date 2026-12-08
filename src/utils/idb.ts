@@ -27,7 +27,10 @@ interface DocumentsDB extends DBSchema {
 
 const DB_VERSION = 3;
 
-const dbPromise = openDB<DocumentsDB>('DocumentsDB', DB_VERSION, {
+// Previews and the main site share one origin on GitHub Pages, so every base path gets its own database
+const DB_NAME = import.meta.env.BASE_URL === '/' ? 'DocumentsDB' : `DocumentsDB:${import.meta.env.BASE_URL}`;
+
+const dbPromise = openDB<DocumentsDB>(DB_NAME, DB_VERSION, {
   upgrade(db, oldVersion) {
     if (oldVersion < DB_VERSION) {
       if (db.objectStoreNames.contains('documents')) {
@@ -53,13 +56,20 @@ export const getAllFilesFromIndexedDB = async (where?: Media_Where): Promise<Get
 
 export const saveFileToIndexedDB = async (params: Media & { upload?: File }): Promise<{ doc: Media }> => {
   const { id = uuidv4(), alt, upload } = params;
-  await (await dbPromise).put('documents', { id, alt, file: upload || undefined });
-  return { doc: localMediaToMedia({ id, alt, file: upload }) };
+  const db = await dbPromise;
+  // Keep the stored file when only the name is edited
+  const file = upload || (await db.get('documents', id))?.file;
+  await db.put('documents', { id, alt, file });
+  return { doc: localMediaToMedia({ id, alt, file }) };
 };
 
 export const deleteFileFromIndexedDB = async ({ id }: Pick<LocalMedia, 'id'>): Promise<DeleteDocumentMutation> => {
-  (await dbPromise).delete('documents', id);
+  await (await dbPromise).delete('documents', id);
   return { deleteMedia: { id } };
+};
+
+export const clearFilesFromIndexedDB = async (): Promise<void> => {
+  await (await dbPromise).clear('documents');
 };
 
 const localMediaToMedia = ({ id, alt, file }: LocalMedia): Media => ({

@@ -13,7 +13,6 @@ export type AppStoreAction = {
  * @param {*} [action.payload] - optional data object or the function to get data object
  */
 const AppStoreReducer: React.Reducer<AppStoreState, AppStoreAction> = (state, action) => {
-  console.log('AppReducer() - action:', action);
   switch (action.type) {
     case actions.SET_MENU: {
       return {

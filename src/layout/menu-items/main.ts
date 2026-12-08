@@ -8,6 +8,7 @@ import {
   IconSettings,
   IconUser
 } from '@tabler/icons-react';
+import { LOCAL_MODE } from '@/config';
 import { MenuItem } from '.';
 
 // constant
@@ -44,14 +45,19 @@ const main: MenuItem = {
       icon: icons.IconSettings,
       breadcrumbs: true
     },
-    { id: 'divider', type: 'divider' },
-    {
-      id: 'login',
-      title: 'Login',
-      type: 'item',
-      url: '/login',
-      icon: icons.IconLogin2
-    }
+    // There is nothing to log in to without a backend
+    ...(LOCAL_MODE
+      ? []
+      : ([
+          { id: 'divider', type: 'divider' },
+          {
+            id: 'login',
+            title: 'Logga in',
+            type: 'item',
+            url: '/login',
+            icon: icons.IconLogin2
+          }
+        ] as MenuItem[]))
   ]
 };
 

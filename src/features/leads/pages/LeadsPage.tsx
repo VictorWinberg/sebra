@@ -125,7 +125,7 @@ const LeadsPage = () => {
                 }}
               >
                 {(popupState) => (
-                  <Tooltip title="Delete">
+                  <Tooltip title="Ta bort">
                     <IconButton
                       sx={{ position: 'absolute', right: 0, my: 1, mx: 2 }}
                       color="error"

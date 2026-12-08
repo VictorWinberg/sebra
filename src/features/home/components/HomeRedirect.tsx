@@ -11,16 +11,16 @@ const HomeRedirect = () => {
 
   useEffect(() => {
     if (LOCAL_MODE) {
-      navigate('/home');
+      navigate('/home', { replace: true });
       return;
     }
 
     if (isLoading) return;
 
     if (user?.workspaces.length) {
-      navigate(`/${user.workspaces[0].slug}`);
+      navigate(`/${user.workspaces[0].slug}`, { replace: true });
     } else {
-      navigate('/login');
+      navigate('/login', { replace: true });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, isLoading]);
